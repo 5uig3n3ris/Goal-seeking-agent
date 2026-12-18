@@ -74,9 +74,9 @@ col1, col2, col3 = st.columns(3)
 with col1:
     if st.button("🔍 Find Path", use_container_width=True):
 
-        st.session_state.path = agent.find_path(
-                START, GOAL, grid
-                                        )
+        path, explored_count = agent.find_path(
+            START, GOAL, grid
+        )
 
         st.session_state.path = path
         st.session_state.explored_count = explored_count 
