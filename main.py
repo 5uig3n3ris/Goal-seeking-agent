@@ -15,7 +15,9 @@ obstacles = {
 grid = Grid(rows, cols, goal, obstacles)
 agent = Agent(start)
 
-path = agent.find_path(start, goal, grid)
+path, explored_count = agent.find_path(
+    start, goal, grid
+)
 
 if path:
     for position in path:
@@ -23,7 +25,9 @@ if path:
         grid.display(agent.position)
 
     print("🎯 Goal reached!")
-    print(f"Total movements: {len(path) - 1}")
+    print(f"Movements: {len(path) - 1}")
+    print(f"Cells explored: {explored_count}")
 
 else:
     print("No valid path found.")
+    print(f"Cells explored: {explored_count}")
