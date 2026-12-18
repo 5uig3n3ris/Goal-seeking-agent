@@ -1,4 +1,5 @@
 # 🤖 Goal-Seeking AI Agent
+
 [![GitHub issues](https://img.shields.io/github/issues/5uig3n3ris /Goal-seeking-agent)](https://github.com/5uig3n3ris /Goal-seeking-agent/issues)[![GitHub stars](https://img.shields.io/github/stars/5uig3n3ris /Goal-seeking-agent?style=social)](https://github.com/5uig3n3ris /Goal-seeking-agent/stargazers)[![GitHub forks](https://img.shields.io/github/forks/5uig3n3ris /Goal-seeking-agent?style=social)](https://github.com/5uig3n3ris /Goal-seeking-agent/network/members)
 
 
