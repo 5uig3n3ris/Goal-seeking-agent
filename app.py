@@ -31,6 +31,9 @@ if "step" not in st.session_state:
 if "path_status" not in st.session_state:
     st.session_state.path_status = "not_searched"
 
+if "explored_count" not in st.session_state:
+    st.session_state.explored_count = 0
+
 
 # Environment
 grid = Grid(
@@ -72,9 +75,11 @@ with col1:
     if st.button("🔍 Find Path", use_container_width=True):
 
         st.session_state.path = agent.find_path(
-            START, GOAL, grid
-        )
+                START, GOAL, grid
+                                        )
 
+        st.session_state.path = path
+        st.session_state.explored_count = explored_count 
         st.session_state.step = 0
 
         if st.session_state.path is None:
@@ -99,6 +104,7 @@ with col3:
         }
         st.session_state.path = None
         st.session_state.step = 0
+        st.session_state.explored_count = 0
         st.session_state.path_status = "not_searched"
 
         st.rerun()
@@ -148,7 +154,7 @@ for row in range(ROWS):
                 st.session_state.path = None
                 st.session_state.step = 0
                 st.session_state.path_status = "not_searched"
-
+                st.session_state.explored_count = 0
                 st.rerun()
 
 
@@ -162,16 +168,30 @@ if st.session_state.path_status == "unreachable":
         "The goal is unreachable with the current obstacles."
     )
 
+    st.metric(
+         "Cells explored",
+         st.session_state.explored_count
+    )
+
     st.info(
         "Try removing some obstacles and searching again."
     )
 
 elif st.session_state.path_status == "found":
 
-    st.metric(
-        "Shortest path length",
-        len(path) - 1
-    )
+    col1, col2 = st.columns(2)
+
+    with col1:
+        st.metric(
+            "Shortest path length",
+            len(path) - 1
+        )
+
+    with col2:
+        st.metric(
+            "Cells explored",
+            st.session_state.explored_count
+        )
 
     st.progress(
         st.session_state.step / max(len(path) - 1, 1)
@@ -186,7 +206,6 @@ elif st.session_state.path_status == "found":
             f"Step {st.session_state.step} "
             f"of {len(path) - 1}"
         )
-
 else:
 
     st.info(
